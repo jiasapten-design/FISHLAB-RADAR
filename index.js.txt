@@ -1,0 +1,28 @@
+const TOKEN = process.env.TOKEN;
+const CHANNEL_ID = 1474434759584387094;
+
+// ==============================
+
+app.post('/secret-fish', async (req, res) => {
+
+  const channel = client.channels.cache.get(CHANNEL_ID);
+  if (!channel) return res.sendStatus(404);
+
+  const fishName = req.body.fish || "SECRET FISH";
+
+  channel.send({
+    content: 🚨 **SECRET FISH SPAWNED!** 🚨\n🐟 ${fishName} has appeared!\n@everyone
+  });
+
+  res.sendStatus(200);
+});
+
+client.once('ready', () => {
+  console.log(Bot Ready as ${client.user.tag});
+});
+
+client.login(TOKEN);
+
+app.listen(3000, () => {
+  console.log("Webhook running on port 3000");
+});
